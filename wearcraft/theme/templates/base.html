@@ -1,0 +1,51 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %}WearCraft — Premium Custom Clothing{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Premium custom clothing. Bold designs. Made for those who create their own path.{% endblock %}">
+
+    {# Display + body fonts: Bebas Neue for headline impact, Inter for clean body/nav text #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+    {% tailwind_css %}
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="bg-[#0a0a0a] text-white font-['Inter'] antialiased selection:bg-[#D4FF3F] selection:text-black">
+    {% csrf_token %}
+
+    {% include "partials/navbar.html" %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include "partials/footer.html" %}
+
+    {# ===== CART DRAWER ===== #}
+    <div id="cart-drawer-overlay" class="hidden fixed inset-0 bg-black/60 z-[60]"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#0a0a0a] border-l border-white/10 z-[70] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-white/10 shrink-0">
+            <h2 class="font-['Bebas_Neue'] text-2xl tracking-wide text-white">YOUR CART</h2>
+            <button id="cart-drawer-close" aria-label="Close cart" class="text-gray-300 hover:text-[#D4FF3F] transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M6 18L18 6"/>
+                </svg>
+            </button>
+        </div>
+        <div id="cart-drawer-content" class="flex-1 overflow-hidden">
+            {# Populated dynamically via JS fetch to /cart/drawer/ #}
+        </div>
+    </aside>
+
+    <script src="{% static 'js/cart.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

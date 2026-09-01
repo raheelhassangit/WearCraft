@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Your Cart — WearCraft{% endblock %}
+
+{% block content %}
+<section class="pt-0 pb-1 px-6 md:px-12 border-b border-white/10">
+    <div class="max-w-5xl mx-auto">
+        <h1 class="font-['Bebas_Neue'] text-6xl md:text-8xl tracking-wide text-white uppercase">
+            Your Cart
+        </h1>
+    </div>
+</section>
+
+<section class="py-16 px-6 md:px-12">
+    <div class="max-w-5xl mx-auto">
+
+        {% if cart and cart.items.all %}
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+            {# Line items #}
+            <div class="lg:col-span-2 space-y-6" id="cart-page-items">
+                {% for item in cart.items.all %}
+                <div class="flex gap-4 border-b border-white/10 pb-6" data-item-id="{{ item.id }}">
+                    <div class="w-24 h-28 rounded-lg overflow-hidden bg-[#141414] shrink-0">
+                        {% if item.display_image %}
+                        <img src="{{ item.display_image }}" alt="{{ item.display_name }}" class="w-full h-full object-cover">
+                        {% endif %}
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="font-['Inter'] text-white font-medium">{{ item.display_name }}</h3>
+                                <p class="text-white/50 text-sm mt-1">{{ item.display_meta }}</p>
+                            </div>
+                            <button type="button" class="cart-remove-btn text-white/30 hover:text-red-400 text-sm" data-item-id="{{ item.id }}">
+                                Remove
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center gap-3">
+                                <button type="button" class="cart-qty-btn w-8 h-8 rounded border border-white/20 text-white hover:border-[#D4FF3F]" data-item-id="{{ item.id }}" data-delta="-1">−</button>
+                                <span class="cart-qty-value text-white w-6 text-center">{{ item.quantity }}</span>
+                                <button type="button" class="cart-qty-btn w-8 h-8 rounded border border-white/20 text-white hover:border-[#D4FF3F]" data-item-id="{{ item.id }}" data-delta="1">+</button>
+                            </div>
+                            <p class="cart-line-total font-semibold text-white">Rs. {{ item.line_total }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {# Summary #}
+            <div>
+                <div class="rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 sticky top-28">
+                    <h2 class="font-['Bebas_Neue'] text-2xl tracking-wide text-white mb-6">ORDER SUMMARY</h2>
+                    <div class="flex items-center justify-between text-sm text-white/70 mb-3">
+                        <span>Subtotal</span>
+                        <span id="cart-page-subtotal">Rs. {{ cart.subtotal }}</span>
+                    </div>
+                    <p class="text-xs text-white/40 mb-6">Shipping and taxes calculated at checkout.</p>
+                    <a href="#" class="block text-center bg-[#D4FF3F] text-black text-sm font-bold tracking-wide py-4 rounded-sm hover:bg-white transition-colors">
+                        PROCEED TO CHECKOUT
+                    </a>
+                    <a href="{% url 'catalog:shop_all' %}" class="block text-center text-white/50 text-xs font-semibold tracking-wide mt-4 hover:text-[#D4FF3F] transition-colors">
+                        ← Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="text-center py-24">
+            <p class="font-['Bebas_Neue'] text-5xl text-white/30 tracking-wide">YOUR CART IS EMPTY</p>
+            <p class="text-white/40 mt-3">Looks like you haven't added anything yet.</p>
+            <a href="{% url 'catalog:shop_all' %}" class="inline-flex items-center gap-2 bg-[#D4FF3F] text-black font-bold text-sm tracking-wide px-7 py-3.5 rounded-sm hover:bg-white transition-colors mt-8">
+                START SHOPPING
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

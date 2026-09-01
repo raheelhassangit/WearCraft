@@ -1,0 +1,47 @@
+{% load static %}
+{% if nav_cart_items %}
+<div class="flex flex-col h-full">
+    <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+        {% for item in nav_cart_items %}
+        <div class="flex gap-3 border-b border-white/10 pb-4" data-item-id="{{ item.id }}">
+            <div class="w-16 h-20 rounded-lg overflow-hidden bg-[#141414] shrink-0">
+                {% if item.display_image %}
+                <img src="{{ item.display_image }}" alt="{{ item.display_name }}" class="w-full h-full object-cover">
+                {% endif %}
+            </div>
+            <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-white truncate">{{ item.display_name }}</p>
+                <p class="text-xs text-white/50 mt-0.5">{{ item.display_meta }}</p>
+                <div class="flex items-center justify-between mt-2">
+                    <div class="flex items-center gap-2">
+                        <button type="button" class="cart-qty-btn w-6 h-6 rounded border border-white/20 text-white text-xs hover:border-[#D4FF3F]" data-item-id="{{ item.id }}" data-delta="-1">−</button>
+                        <span class="cart-qty-value text-xs text-white w-4 text-center">{{ item.quantity }}</span>
+                        <button type="button" class="cart-qty-btn w-6 h-6 rounded border border-white/20 text-white text-xs hover:border-[#D4FF3F]" data-item-id="{{ item.id }}" data-delta="1">+</button>
+                    </div>
+                    <p class="cart-line-total text-xs font-semibold text-white">Rs. {{ item.line_total }}</p>
+                </div>
+            </div>
+            <button type="button" class="cart-remove-btn text-white/30 hover:text-red-400 text-xs shrink-0" data-item-id="{{ item.id }}">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="border-t border-white/10 px-6 py-5">
+        <div class="flex items-center justify-between mb-4">
+            <span class="text-sm text-white/60">Subtotal</span>
+            <span class="font-['Bebas_Neue'] text-2xl text-white tracking-wide">Rs. {{ nav_cart_subtotal }}</span>
+        </div>
+        <a href="{% url 'cart:detail' %}" class="block text-center border border-white/25 text-white text-sm font-bold tracking-wide py-3 rounded-sm hover:border-[#D4FF3F] hover:text-[#D4FF3F] transition-colors mb-3">
+            VIEW CART
+        </a>
+        <a href="#" class="block text-center bg-[#D4FF3F] text-black text-sm font-bold tracking-wide py-3 rounded-sm hover:bg-white transition-colors">
+            CHECKOUT
+        </a>
+    </div>
+</div>
+{% else %}
+<div class="flex flex-col items-center justify-center h-full px-6 text-center">
+    <p class="font-['Bebas_Neue'] text-3xl text-white/30 tracking-wide">YOUR CART IS EMPTY</p>
+    <p class="text-white/40 text-sm mt-2">Add something you'll love.</p>
+</div>
+{% endif %}

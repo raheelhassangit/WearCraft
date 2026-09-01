@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ category.name }} — WearCraft{% endblock %}
+
+{% block content %}
+
+<!-- Category Header -->
+<section class="pt-0 pb-1 px-6 md:px-12 border-b border-white/10">
+    <div class="max-w-7xl mx-auto">
+        <p class="font-['Caveat'] text-[#D4FF3F] text-2xl mb-2">Shop the Collection</p>
+        <h1 class="font-['Bebas_Neue'] text-6xl md:text-8xl tracking-wide text-white uppercase">
+            {{ category.name }}
+        </h1>
+        {% if category.description %}
+        <p class="text-white/60 mt-4 max-w-xl">{{ category.description }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Product Grid -->
+<section class="py-16 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+
+        {% if products %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for product in products %}
+            <a href="{% url 'catalog:product_detail' category_slug=category.slug product_slug=product.slug %}" class="group block">
+                <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#141414] border border-white/10">
+                    {% with img=product.primary_image %}
+                    {% if img %}
+                        <img src="{{ img.image.url }}"
+                             alt="{{ img.alt_text|default:product.name }}"
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-white/20 font-['Bebas_Neue'] text-2xl tracking-wide">
+                            NO IMAGE
+                        </div>
+                    {% endif %}
+                    {% endwith %}
+
+                    {% if product.is_customizable %}
+                    <span class="absolute top-4 left-4 bg-[#D4FF3F] text-black text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-full">
+                        Customizable
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="mt-4 flex items-start justify-between">
+                    <div>
+                        <h3 class="font-['Inter'] text-white text-lg font-medium group-hover:text-[#D4FF3F] transition-colors">
+                            {{ product.name }}
+                        </h3>
+                        <p class="text-white/50 text-sm mt-1">{{ category.name }}</p>
+                    </div>
+                    <p class="font-['Inter'] text-white font-semibold">
+                        Rs{{ product.base_price }}
+                    </p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="text-center py-24">
+            <p class="font-['Bebas_Neue'] text-4xl text-white/30 tracking-wide">
+                NO PRODUCTS YET
+            </p>
+            <p class="text-white/40 mt-2">Check back soon — new drops coming.</p>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

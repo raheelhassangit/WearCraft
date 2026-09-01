@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Customize {{ product.name }} — WearCraft{% endblock %}
+
+{% block content %}
+<section class="pt-12 pb-20 px-6 md:px-12">
+    <div class="max-w-5xl mx-auto">
+
+        <p class="text-xs text-white/40 mb-8">
+            <a href="{% url 'home' %}" class="hover:text-[#D4FF3F]">Home</a> /
+            <a href="{% url 'customization:list' %}" class="hover:text-[#D4FF3F]">Customize</a> /
+            <span class="text-white/70">{{ product.name }}</span>
+        </p>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="bg-[#D4FF3F]/10 border border-[#D4FF3F]/40 text-[#D4FF3F] text-sm rounded-lg px-5 py-4 mb-8">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+            {# Product summary #}
+            <div>
+                <div class="aspect-[4/5] max-w-md rounded-2xl overflow-hidden bg-[#141414] border border-white/10">
+                    {% with img=product.primary_image %}
+                    {% if img %}
+                        <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center text-white/20 font-['Bebas_Neue'] text-2xl tracking-wide">
+                            NO IMAGE
+                        </div>
+                    {% endif %}
+                    {% endwith %}
+                </div>
+                <p class="font-['Caveat'] text-[#D4FF3F] text-2xl mt-6 mb-1">{{ product.category.name }}</p>
+                <h1 class="font-['Bebas_Neue'] text-4xl tracking-wide text-white uppercase">{{ product.name }}</h1>
+                <p class="text-white/60 text-sm mt-2">Starting at Rs. {{ product.base_price }}</p>
+            </div>
+
+            {# Form #}
+            <div>
+                <h2 class="font-['Bebas_Neue'] text-3xl tracking-wide text-white mb-8">Submit Your Design</h2>
+
+                {% with input_classes="w-full bg-[#141414] border border-white/15 rounded-lg px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#D4FF3F] focus:ring-1 focus:ring-[#D4FF3F] transition-colors" %}
+                <form method="post" enctype="multipart/form-data" class="space-y-6">
+                    {% csrf_token %}
+
+                    {% if form.variant.field.queryset %}
+                    <div>
+                        <label for="id_variant" class="block text-xs font-bold tracking-widest text-white/50 mb-2">SIZE / COLOR</label>
+                        <select name="variant" id="id_variant" class="{{ input_classes }}">
+                            <option value="">— Select an option —</option>
+                            {% for v in form.variant.field.queryset %}
+                            <option value="{{ v.pk }}" {% if form.variant.value|stringformat:"s" == v.pk|stringformat:"s" %}selected{% endif %}>
+                                {{ v.size }} / {{ v.color }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        {% if form.variant.errors %}
+                        <p class="text-red-400 text-xs mt-1.5">{{ form.variant.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <div>
+                        <label for="id_custom_text" class="block text-xs font-bold tracking-widest text-white/50 mb-2">CUSTOM TEXT (optional)</label>
+                        <input type="text" name="custom_text" id="id_custom_text"
+                               value="{{ form.custom_text.value|default_if_none:'' }}"
+                               placeholder="e.g. &quot;Est. 2020&quot; on the back"
+                               class="{{ input_classes }}">
+                        {% if form.custom_text.errors %}
+                        <p class="text-red-400 text-xs mt-1.5">{{ form.custom_text.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="id_design_file" class="block text-xs font-bold tracking-widest text-white/50 mb-2">UPLOAD YOUR DESIGN</label>
+                        <input type="file" name="design_file" id="id_design_file"
+                               class="w-full text-sm text-white/70 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:bg-[#D4FF3F] file:text-black file:font-bold file:text-xs file:tracking-wide file:cursor-pointer hover:file:bg-white transition-colors">
+                        {% if form.design_file.errors %}
+                        <p class="text-red-400 text-xs mt-1.5">{{ form.design_file.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div>
+                        <label for="id_notes" class="block text-xs font-bold tracking-widest text-white/50 mb-2">NOTES / INSTRUCTIONS</label>
+                        <textarea name="notes" id="id_notes" rows="4"
+                                  placeholder="Placement, colors, references — anything that helps us get it right."
+                                  class="{{ input_classes }}">{{ form.notes.value|default_if_none:'' }}</textarea>
+                        {% if form.notes.errors %}
+                        <p class="text-red-400 text-xs mt-1.5">{{ form.notes.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="id_customer_name" class="block text-xs font-bold tracking-widest text-white/50 mb-2">YOUR NAME</label>
+                            <input type="text" name="customer_name" id="id_customer_name"
+                                   value="{{ form.customer_name.value|default_if_none:'' }}"
+                                   placeholder="Your full name"
+                                   class="{{ input_classes }}">
+                            {% if form.customer_name.errors %}
+                            <p class="text-red-400 text-xs mt-1.5">{{ form.customer_name.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <label for="id_customer_email" class="block text-xs font-bold tracking-widest text-white/50 mb-2">EMAIL</label>
+                            <input type="email" name="customer_email" id="id_customer_email"
+                                   value="{{ form.customer_email.value|default_if_none:'' }}"
+                                   placeholder="you@example.com"
+                                   class="{{ input_classes }}">
+                            {% if form.customer_email.errors %}
+                            <p class="text-red-400 text-xs mt-1.5">{{ form.customer_email.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="id_customer_phone" class="block text-xs font-bold tracking-widest text-white/50 mb-2">PHONE</label>
+                        <input type="text" name="customer_phone" id="id_customer_phone"
+                               value="{{ form.customer_phone.value|default_if_none:'' }}"
+                               placeholder="+92 300 1234567"
+                               class="{{ input_classes }}">
+                        {% if form.customer_phone.errors %}
+                        <p class="text-red-400 text-xs mt-1.5">{{ form.customer_phone.errors.0 }}</p>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit"
+                            class="w-full bg-[#D4FF3F] text-black font-bold text-sm tracking-wide px-8 py-4 rounded-sm hover:bg-white transition-colors mt-2">
+                        SUBMIT REQUEST
+                    </button>
+                </form>
+                {% endwith %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

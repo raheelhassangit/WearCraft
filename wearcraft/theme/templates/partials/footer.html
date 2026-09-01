@@ -1,0 +1,10 @@
+{% load static %}
+<footer class="border-t border-white/10 bg-[#0a0a0a] mt-24">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+            <img src="{% static 'images/logo-icon.png' %}" alt="WearCraft" class="h-7 w-auto">
+            <span class="font-['Inter'] font-extrabold tracking-widest text-xs">WEARCRAFT</span>
+        </div>
+        <p class="text-xs text-gray-500 tracking-wide">&copy; {% now "Y" %} WearCraft. All rights reserved.</p>
+    </div>
+</footer>
