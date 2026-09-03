@@ -59,7 +59,7 @@
                         <span id="cart-page-subtotal">Rs. {{ cart.subtotal }}</span>
                     </div>
                     <p class="text-xs text-white/40 mb-6">Shipping and taxes calculated at checkout.</p>
-                    <a href="#" class="block text-center bg-[#D4FF3F] text-black text-sm font-bold tracking-wide py-4 rounded-sm hover:bg-white transition-colors">
+                    <a href="{% url 'orders:checkout' %}" class="block text-center bg-[#D4FF3F] text-black text-sm font-bold tracking-wide py-4 rounded-sm hover:bg-white transition-colors">
                         PROCEED TO CHECKOUT
                     </a>
                     <a href="{% url 'catalog:shop_all' %}" class="block text-center text-white/50 text-xs font-semibold tracking-wide mt-4 hover:text-[#D4FF3F] transition-colors">

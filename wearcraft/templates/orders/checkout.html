@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout — WearCraft{% endblock %}
+
+{% block content %}
+<section class="pt-0 pb-1 px-6 md:px-12 border-b border-white/10">
+    <div class="max-w-5xl mx-auto">
+        <h1 class="font-['Bebas_Neue'] text-6xl md:text-8xl tracking-wide text-white uppercase">
+            Checkout
+        </h1>
+    </div>
+</section>
+
+<section class="py-16 px-6 md:px-12">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12">
+
+        <div class="lg:col-span-2">
+            <h2 class="font-['Bebas_Neue'] text-2xl tracking-wide text-white mb-6">SHIPPING DETAILS</h2>
+
+            {% with input_classes="w-full bg-[#141414] border border-white/15 rounded-lg px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#D4FF3F] focus:ring-1 focus:ring-[#D4FF3F] transition-colors" %}
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">FULL NAME</label>
+                        <input type="text" name="full_name" value="{{ form.full_name.value|default_if_none:'' }}" class="{{ input_classes }}">
+                        {% if form.full_name.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.full_name.errors.0 }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">EMAIL</label>
+                        <input type="email" name="email" value="{{ form.email.value|default_if_none:'' }}" class="{{ input_classes }}">
+                        {% if form.email.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.email.errors.0 }}</p>{% endif %}
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">PHONE</label>
+                    <input type="text" name="phone" value="{{ form.phone.value|default_if_none:'' }}" class="{{ input_classes }}">
+                    {% if form.phone.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.phone.errors.0 }}</p>{% endif %}
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">ADDRESS LINE 1</label>
+                    <input type="text" name="address_line1" value="{{ form.address_line1.value|default_if_none:'' }}" class="{{ input_classes }}">
+                    {% if form.address_line1.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.address_line1.errors.0 }}</p>{% endif %}
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">ADDRESS LINE 2 (optional)</label>
+                    <input type="text" name="address_line2" value="{{ form.address_line2.value|default_if_none:'' }}" class="{{ input_classes }}">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">CITY</label>
+                        <input type="text" name="city" value="{{ form.city.value|default_if_none:'' }}" class="{{ input_classes }}">
+                        {% if form.city.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.city.errors.0 }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">POSTAL CODE</label>
+                        <input type="text" name="postal_code" value="{{ form.postal_code.value|default_if_none:'' }}" class="{{ input_classes }}">
+                        {% if form.postal_code.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.postal_code.errors.0 }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">COUNTRY</label>
+                        <input type="text" name="country" value="{{ form.country.value|default:'Pakistan' }}" class="{{ input_classes }}">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-[#D4FF3F] text-black font-bold text-sm tracking-wide px-8 py-4 rounded-sm hover:bg-white transition-colors">
+                    CONTINUE TO PAYMENT
+                </button>
+            </form>
+            {% endwith %}
+        </div>
+
+        <div>
+            <div class="rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 sticky top-28">
+                <h2 class="font-['Bebas_Neue'] text-2xl tracking-wide text-white mb-6">ORDER SUMMARY</h2>
+                {% for item in cart.items.all %}
+                <div class="flex justify-between text-sm text-white/70 mb-3">
+                    <span>{{ item.display_name }} x{{ item.quantity }}</span>
+                    <span>Rs. {{ item.line_total }}</span>
+                </div>
+                {% endfor %}
+                <div class="border-t border-white/10 mt-4 pt-4 flex justify-between">
+                    <span class="text-white font-semibold">Subtotal</span>
+                    <span class="font-['Bebas_Neue'] text-2xl text-white tracking-wide">Rs. {{ cart.subtotal }}</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

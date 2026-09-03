@@ -24,10 +24,13 @@ from . import views
 urlpatterns = [
     path("admin/", admin.site.urls),
     path('', views.home, name='home'),
+    
     path('shop/', include('catalog.urls')),
     path('customize/', include('customization.urls')),
     path('collections/', include('outfits.urls')),
     path('cart/', include('cart.urls')),
+    path('lookbook/', include('lookbook.urls')),
+    path('orders/', include('orders.urls')),
 ]
 if settings.DEBUG:
     # Include django_browser_reload URLs only in DEBUG mode

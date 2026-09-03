@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ edition.name }} — WearCraft{% endblock %}
+
+{% block content %}
+<section class="pt-0 pb-1 px-6 md:px-12 border-b border-white/10">
+    <div class="max-w-6xl mx-auto">
+        <p class="text-xs text-white/40 mb-6">
+            <a href="{% url 'home' %}" class="hover:text-[#D4FF3F]">Home</a> /
+            <a href="{% url 'lookbook:list' %}" class="hover:text-[#D4FF3F]">Lookbook</a> /
+            <span class="text-white/70">{{ edition.name }}</span>
+        </p>
+        {% if edition.tagline %}
+        <p class="font-['Caveat'] text-[#D4FF3F] text-2xl mb-2">{{ edition.tagline }}</p>
+        {% endif %}
+        <h1 class="font-['Bebas_Neue'] text-6xl md:text-8xl tracking-wide text-white uppercase">
+            {{ edition.name }}
+        </h1>
+        {% if edition.description %}
+        <p class="text-white/60 mt-4 max-w-2xl leading-relaxed">{{ edition.description }}</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="py-16 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto">
+        {% if edition.photos.all %}
+        <div class="columns-1 sm:columns-2 gap-6 space-y-6">
+            {% for photo in edition.photos.all %}
+            <div class="break-inside-avoid rounded-2xl overflow-hidden bg-[#141414] border border-white/10">
+                <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:edition.name }}" class="w-full h-auto">
+                {% if photo.caption %}
+                <p class="font-['Caveat'] text-[#D4FF3F] text-lg px-4 py-3">{{ photo.caption }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-24">
+            <p class="font-['Bebas_Neue'] text-4xl text-white/30 tracking-wide">NO PHOTOS YET</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

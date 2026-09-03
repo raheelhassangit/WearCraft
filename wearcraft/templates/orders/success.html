@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Order Confirmed — WearCraft{% endblock %}
+
+{% block content %}
+<section class="pt-24 pb-24 px-6 md:px-12">
+    <div class="max-w-2xl mx-auto text-center">
+        {% if order.status == 'paid' %}
+        <p class="font-['Caveat'] text-[#D4FF3F] text-3xl mb-2">Thank you</p>
+        <h1 class="font-['Bebas_Neue'] text-6xl tracking-wide text-white uppercase mb-6">Order Confirmed</h1>
+        <p class="text-white/60 mb-8">
+            Order #{{ order.id }} has been placed. A confirmation has been sent to {{ order.email }}.
+        </p>
+        <div class="text-left rounded-2xl border border-white/10 bg-[#0f0f0f] p-6 mb-8">
+            {% for item in order.items.all %}
+            <div class="flex justify-between text-sm text-white/70 mb-3">
+                <span>{{ item.display_name }} x{{ item.quantity }}</span>
+                <span>Rs. {{ item.line_total }}</span>
+            </div>
+            {% endfor %}
+            <div class="border-t border-white/10 mt-4 pt-4 flex justify-between">
+                <span class="text-white font-semibold">Total Paid</span>
+                <span class="font-['Bebas_Neue'] text-2xl text-white tracking-wide">Rs. {{ order.subtotal }}</span>
+            </div>
+        </div>
+        {% else %}
+        <h1 class="font-['Bebas_Neue'] text-5xl tracking-wide text-white uppercase mb-6">Payment Not Confirmed</h1>
+        <p class="text-white/60 mb-8">We couldn't confirm payment for this order yet. If you completed payment, please contact us with order #{{ order.id }}.</p>
+        {% endif %}
+
+        <a href="{% url 'catalog:shop_all' %}" class="inline-flex items-center gap-2 bg-[#D4FF3F] text-black font-bold text-sm tracking-wide px-7 py-3.5 rounded-sm hover:bg-white transition-colors">
+            CONTINUE SHOPPING
+        </a>
+    </div>
+</section>
+{% endblock %}

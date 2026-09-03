@@ -26,7 +26,7 @@
                 ABOUT
                 {% if active == 'about' %}<span class="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#D4FF3F]"></span>{% endif %}
             </a>
-            <a href="#" class="relative py-2 text-xs font-semibold tracking-[0.15em] text-gray-300 hover:text-white transition-colors {% if active == 'lookbook' %}text-white{% endif %}">
+            <a href="{% url 'lookbook:list' %}" class="relative py-2 text-xs font-semibold tracking-[0.15em] text-gray-300 hover:text-white transition-colors {% if active == 'lookbook' %}text-white{% endif %}">
                 LOOKBOOK
                 {% if active == 'lookbook' %}<span class="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#D4FF3F]"></span>{% endif %}
             </a>
@@ -77,7 +77,7 @@
             <a href="#" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">CUSTOMIZE</a>
             <a href="{% url 'collections:list' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">COLLECTIONS</a>
             <a href="{% url 'home' %}#vision" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">ABOUT</a>
-            <a href="#" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] transition-colors">LOOKBOOK</a>
+            <a href="{% url 'lookbook:list' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] transition-colors">LOOKBOOK</a>
         </nav>
     </div>
 </header>
