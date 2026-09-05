@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
-from decouple import wearcraft
+from decouple import config as wearcraft
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -26,7 +26,7 @@ SECRET_KEY = wearcraft("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 ALLOWED_HOSTS = wearcraft("ALLOWED_HOSTS", default="127.0.0.1,localhost").split(",")
 
-DEBUG   = wearcraft("DEBUG", default="True").lower() in ("true", "1", "t")
+DEBUG = wearcraft("DEBUG", default=True, cast=bool)
 
 
 # Application definition
