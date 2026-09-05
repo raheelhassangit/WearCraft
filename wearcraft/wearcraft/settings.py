@@ -11,11 +11,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
-import os
-from dotenv import load_dotenv
-from wearcraft import wearcraft
-load_dotenv()
-
+from decouple import wearcraft
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = SECRET_KEY = wearcraft("SECRET_KEY")
+SECRET_KEY = wearcraft("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 ALLOWED_HOSTS = wearcraft("ALLOWED_HOSTS", default="127.0.0.1,localhost").split(",")
@@ -53,7 +49,7 @@ INSTALLED_APPS = [
 ]
 if DEBUG:
     # Add django_browser_reload only in DEBUG mode
-    INSTALLED_APPS += ["django_browser_reload","python-decouple"]
+    INSTALLED_APPS += ["django_browser_reload"]
 
 TAILWIND_APP_NAME = "theme"
 
@@ -155,5 +151,5 @@ MAILERS = {
     },
 }
 
-STRIPE_PUBLISHABLE_KEY = os.environ.get("STRIPE_PUBLISHABLE_KEY")
-STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
+STRIPE_PUBLISHABLE_KEY = wearcraft("STRIPE_PUBLISHABLE_KEY", default="")
+STRIPE_SECRET_KEY = wearcraft("STRIPE_SECRET_KEY", default="")
