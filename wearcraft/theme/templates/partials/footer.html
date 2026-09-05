@@ -1,10 +1,58 @@
 {% load static %}
-<footer class="border-t border-white/10 bg-[#0a0a0a] mt-24">
-    <div class="max-w-[1600px] mx-auto px-6 lg:px-10 py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div class="flex items-center gap-2.5">
-            <img src="{% static 'images/logo-icon.png' %}" alt="WearCraft" class="h-7 w-auto">
-            <span class="font-['Inter'] font-extrabold tracking-widest text-xs">WEARCRAFT</span>
+<footer class="border-t border-white/10 bg-[#0a0a0a] mt-12">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-10 pt-8 pb-6">
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pb-6 border-b border-white/10">
+
+            {# Brand #}
+            <div class="col-span-2 sm:col-span-1">
+                <div class="flex items-center gap-2.5 mb-3">
+                    <img src="{% static 'images/logo-icon.png' %}" alt="WearCraft" class="h-7 w-auto">
+                    <span class="font-['Inter'] font-extrabold tracking-widest text-xs">WEARCRAFT</span>
+                </div>
+                <p class="text-xs text-gray-500 leading-relaxed max-w-[220px]">
+                    Premium custom clothing. Bold designs. Made for those who create their own path.
+                </p>
+            </div>
+
+            {# Shop #}
+            <div>
+                <p class="text-xs font-bold tracking-widest text-white mb-3">SHOP</p>
+                <ul class="space-y-1.5">
+                    <li><a href="{% url 'catalog:shop_all' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Shop All</a></li>
+                    <li><a href="{% url 'catalog:category_detail' slug='shirts' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Shirts</a></li>
+                    <li><a href="{% url 'catalog:category_detail' slug='caps' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Caps</a></li>
+                    <li><a href="{% url 'catalog:category_detail' slug='hoodies' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Hoodies</a></li>
+                    <li><a href="{% url 'catalog:category_detail' slug='jackets' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Jackets</a></li>
+                </ul>
+            </div>
+
+            {# Explore #}
+            <div>
+                <p class="text-xs font-bold tracking-widest text-white mb-3">EXPLORE</p>
+                <ul class="space-y-1.5">
+                    <li><a href="{% url 'customization:list' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Customize</a></li>
+                    <li><a href="{% url 'collections:list' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Collections</a></li>
+                    <li><a href="{% url 'lookbook:list' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Lookbook</a></li>
+                    <li><a href="{% url 'home' %}#vision" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">About</a></li>
+                </ul>
+            </div>
+
+            {# Support #}
+            <div>
+                <p class="text-xs font-bold tracking-widest text-white mb-3">SUPPORT</p>
+                <ul class="space-y-1.5">
+                    <li><a href="{% url 'orders:track' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">Track Your Order</a></li>
+                    <li><a href="{% url 'cart:detail' %}" class="text-xs text-gray-400 hover:text-[#D4FF3F] transition-colors">View Cart</a></li>
+                </ul>
+            </div>
+
         </div>
-        <p class="text-xs text-gray-500 tracking-wide">&copy; {% now "Y" %} WearCraft. All rights reserved.</p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4">
+            <p class="text-xs text-gray-500 tracking-wide">&copy; {% now "Y" %} WearCraft. All rights reserved.</p>
+            <p class="text-xs text-gray-600 tracking-wide">Designed and built for those who define their own path.</p>
+        </div>
+
     </div>
 </footer>
