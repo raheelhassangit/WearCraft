@@ -13,8 +13,9 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
-
+from wearcraft import wearcraft
 load_dotenv()
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -24,12 +25,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-o8=c@oz011u__^c$9vkv&gn9@t&^i+44a)%@1d!b_2rpbmvvm!"
+SECRET_KEY = SECRET_KEY = wearcraft("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+ALLOWED_HOSTS = wearcraft("ALLOWED_HOSTS", default="127.0.0.1,localhost").split(",")
 
-ALLOWED_HOSTS = []
+DEBUG   = wearcraft("DEBUG", default="True").lower() in ("true", "1", "t")
 
 
 # Application definition
@@ -52,7 +53,7 @@ INSTALLED_APPS = [
 ]
 if DEBUG:
     # Add django_browser_reload only in DEBUG mode
-    INSTALLED_APPS += ["django_browser_reload"]
+    INSTALLED_APPS += ["django_browser_reload","python-decouple"]
 
 TAILWIND_APP_NAME = "theme"
 
