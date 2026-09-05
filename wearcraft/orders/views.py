@@ -4,7 +4,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from cart.utils import get_cart
 from .models import Order, OrderItem
-from .forms import CheckoutForm
+from .forms import CheckoutForm, OrderTrackingForm
 from .utils import create_checkout_session
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
@@ -64,3 +64,24 @@ def order_success(request, order_id):
 def order_cancel(request, order_id):
     order = get_object_or_404(Order, pk=order_id)
     return render(request, "orders/cancel.html", {"order": order})
+
+def track_order(request):
+    order = None
+    searched = False
+
+    if request.method == "POST":
+        form = OrderTrackingForm(request.POST)
+        searched = True
+        if form.is_valid():
+            order = Order.objects.filter(
+                pk=form.cleaned_data["order_number"],
+                email__iexact=form.cleaned_data["email"],
+            ).first()
+    else:
+        form = OrderTrackingForm()
+
+    return render(request, "orders/track.html", {
+        "form": form,
+        "order": order,
+        "searched": searched,
+    })

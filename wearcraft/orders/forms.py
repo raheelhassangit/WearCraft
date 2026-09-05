@@ -10,3 +10,7 @@ class CheckoutForm(forms.ModelForm):
             "address_line1", "address_line2",
             "city", "postal_code", "country",
         ]
+        
+class OrderTrackingForm(forms.Form):
+    order_number = forms.IntegerField(label="Order Number")
+    email = forms.EmailField(label="Email")        

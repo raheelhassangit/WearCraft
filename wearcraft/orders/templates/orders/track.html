@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Track Your Order — WearCraft{% endblock %}
+
+{% block content %}
+<section class="pt-0 pb-1 px-6 md:px-12 border-b border-white/10">
+    <div class="max-w-3xl mx-auto">
+        <h1 class="font-['Bebas_Neue'] text-6xl md:text-8xl tracking-wide text-white uppercase">
+            Track Order
+        </h1>
+        <p class="text-white/60 mt-4">Enter your order number and the email you checked out with.</p>
+    </div>
+</section>
+
+<section class="py-16 px-6 md:px-12">
+    <div class="max-w-3xl mx-auto">
+
+        {% with input_classes="w-full bg-[#141414] border border-white/15 rounded-lg px-4 py-3 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#D4FF3F] focus:ring-1 focus:ring-[#D4FF3F] transition-colors" %}
+        <form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+            {% csrf_token %}
+            <div>
+                <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">ORDER NUMBER</label>
+                <input type="number" name="order_number" value="{{ form.order_number.value|default_if_none:'' }}" placeholder="e.g. 12" class="{{ input_classes }}">
+                {% if form.order_number.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.order_number.errors.0 }}</p>{% endif %}
+            </div>
+            <div>
+                <label class="block text-xs font-bold tracking-widest text-white/50 mb-2">EMAIL</label>
+                <input type="email" name="email" value="{{ form.email.value|default_if_none:'' }}" placeholder="you@example.com" class="{{ input_classes }}">
+                {% if form.email.errors %}<p class="text-red-400 text-xs mt-1.5">{{ form.email.errors.0 }}</p>{% endif %}
+            </div>
+            <div class="sm:col-span-2">
+                <button type="submit" class="w-full sm:w-auto bg-[#D4FF3F] text-black font-bold text-sm tracking-wide px-8 py-3.5 rounded-sm hover:bg-white transition-colors">
+                    TRACK ORDER
+                </button>
+            </div>
+        </form>
+        {% endwith %}
+
+        {% if searched %}
+            {% if order %}
+            <div class="rounded-2xl border border-white/10 bg-[#0f0f0f] p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-['Bebas_Neue'] text-3xl tracking-wide text-white">ORDER #{{ order.id }}</h2>
+                    <span class="text-xs font-bold tracking-widest px-3 py-1.5 rounded-full
+                        {% if order.status == 'paid' %}bg-[#D4FF3F]/15 text-[#D4FF3F]
+                        {% elif order.status == 'cancelled' %}bg-red-500/15 text-red-400
+                        {% else %}bg-white/10 text-white/60{% endif %}">
+                        {{ order.get_status_display|upper }}
+                    </span>
+                </div>
+
+                <p class="text-white/50 text-sm mb-6">Placed on {{ order.created_at|date:"F j, Y" }}</p>
+
+                <div class="space-y-3 mb-6">
+                    {% for item in order.items.all %}
+                    <div class="flex justify-between text-sm text-white/70">
+                        <span>{{ item.display_name }} {% if item.display_meta %}<span class="text-white/40">({{ item.display_meta }})</span>{% endif %} x{{ item.quantity }}</span>
+                        <span>Rs. {{ item.line_total }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="border-t border-white/10 pt-4 flex justify-between mb-8">
+                    <span class="text-white font-semibold">Total</span>
+                    <span class="font-['Bebas_Neue'] text-2xl text-white tracking-wide">Rs. {{ order.subtotal }}</span>
+                </div>
+
+                <div class="text-sm text-white/60">
+                    <p class="text-xs font-bold tracking-widest text-white/40 mb-2">SHIPPING TO</p>
+                    <p>{{ order.full_name }}</p>
+                    <p>{{ order.address_line1 }}{% if order.address_line2 %}, {{ order.address_line2 }}{% endif %}</p>
+                    <p>{{ order.city }}, {{ order.postal_code }}, {{ order.country }}</p>
+                    <p>{{ order.phone }}</p>
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center py-16">
+                <p class="font-['Bebas_Neue'] text-3xl text-white/30 tracking-wide">NO MATCHING ORDER FOUND</p>
+                <p class="text-white/40 mt-2">Double-check your order number and email.</p>
+            </div>
+            {% endif %}
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

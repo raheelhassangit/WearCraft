@@ -42,10 +42,9 @@
                 </svg>
             </button>
 
-            <a href="#" aria-label="Account" class="hidden sm:block text-gray-200 hover:text-[#D4FF3F] transition-colors">
+            <a href="{% url 'orders:track' %}" aria-label="Track Order" title="Track Order" class="hidden sm:block text-gray-200 hover:text-[#D4FF3F] transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-                    <circle cx="12" cy="8" r="3.5"/>
-                    <path stroke-linecap="round" d="M4.5 20c1.4-3.6 4.4-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                 </svg>
             </a>
 
@@ -73,11 +72,12 @@
     {# Mobile nav panel #}
     <div id="mobile-menu" class="lg:hidden hidden border-t border-white/10 bg-[#0a0a0a]">
         <nav class="flex flex-col px-6 py-4">
-            <a href="#" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">SHOP</a>
-            <a href="#" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">CUSTOMIZE</a>
+            <a href="{% url 'catalog:shop_all' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">SHOP</a>
+            <a href="{% url 'customization:list' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">CUSTOMIZE</a>
             <a href="{% url 'collections:list' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">COLLECTIONS</a>
             <a href="{% url 'home' %}#vision" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">ABOUT</a>
-            <a href="{% url 'lookbook:list' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] transition-colors">LOOKBOOK</a>
+            <a href="{% url 'lookbook:list' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] border-b border-white/5 transition-colors">LOOKBOOK</a>
+            <a href="{% url 'orders:track' %}" class="py-3.5 text-sm font-semibold tracking-[0.15em] text-gray-200 hover:text-[#D4FF3F] transition-colors">TRACK ORDER</a>
         </nav>
     </div>
 </header>
